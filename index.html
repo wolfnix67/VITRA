@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VITRA - Next-Generation Software Engineering & High-Assurance Cyber Defense Architecture.">
+    <meta name="keywords" content="C++, Systems Programming, Cyber Security, Penetration Testing, Full-Stack Architecture">
+    <meta name="author" content="Ebrahim Hossam">
+    <title>VITRA | Engineering & Cyber Security Architecture</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- SVG Favicon Logo -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230D1117'/><path d='M25 30 L45 70 L65 30 L85 70' stroke='%231F6FEB' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='85' cy='30' r='5' fill='%2358A6FF'/></svg>">
+</head>
+<body>
+
+    <!-- Custom Cursor Canvas (Desktop) -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <svg class="loader-logo" viewBox="0 0 100 100" width="80" height="80">
+                <rect width="100" height="100" rx="20" fill="#0D1117"/>
+                <path d="M25 30 L45 70 L65 30 L85 70" stroke="#1F6FEB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="85" cy="30" r="5" fill="#58A6FF"/>
+            </svg>
+            <div class="loader-text">VITRA <span class="accent-code">// CORE ENGINE</span></div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Global Navigation -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <a href="#home" class="brand-logo" aria-label="VITRA Home">
+                <svg viewBox="0 0 100 100" width="36" height="36" class="logo-svg">
+                    <rect width="100" height="100" rx="20" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+                    <path d="M25 30 L45 70 L65 30 L85 70" stroke="#1F6FEB" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="85" cy="30" r="6" fill="#58A6FF"/>
+                </svg>
+                <span class="brand-text">VITRA<span class="brand-dot">.</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+                <a href="#programming" class="nav-link" data-i18n="nav_programming">Programming</a>
+                <a href="#cybersecurity" class="nav-link" data-i18n="nav_cybersecurity">Cyber Security</a>
+                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="nav-meta">
+                <div class="lang-selector-wrapper">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <select id="lang-switcher" class="lang-switcher" aria-label="Language Selector">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+                <span class="developer-credit">By: Ebrahim Hossam</span>
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-container container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span data-i18n="hero_badge">High-Assurance Systems Architecture</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span data-i18n="hero_title_1">Precision Systems.</span><br>
+                        <span class="gradient-text" data-i18n="hero_title_2">Impervious Defense.</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero_subtitle">
+                        VITRA engineers mission-critical software ecosystems, low-latency mobile platforms, and offensive cyber defense models for modern digital enterprises.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#programming" class="btn btn-primary" data-i18n="cta_explore">Explore Systems</a>
+                        <a href="#about" class="btn btn-secondary" data-i18n="cta_architecture">Architecture Overview</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="code-terminal-card">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">vitra_kernel.cpp</span>
+                        </div>
+                        <pre class="terminal-body"><code><span class="token-keyword">#include</span> <span class="token-string">&lt;vitra/core.hpp&gt;</span>
+<span class="token-keyword">#include</span> <span class="token-string">&lt;vitra/security.hpp&gt;</span>
+
+<span class="token-keyword">template</span> &lt;<span class="token-keyword">typename</span> Engine&gt;
+<span class="token-keyword">class</span> <span class="token-class">VitraCore</span> {
+<span class="token-keyword">public</span>:
+    <span class="token-keyword">explicit</span> VitraCore(SecurityLevel level) {
+        this-&gt;init_zero_trust_mesh(level);
+        this-&gt;deploy_memory_barriers();
+    }
+    
+    <span class="token-keyword">auto</span> execute_secure_pipeline() -&gt; Status {
+        <span class="token-keyword">return</span> Engine::verify_and_run();
+    }
+};</code></pre>
+                        <div class="terminal-footer">
+                            <span class="status-indicator"></span> ARCHITECTURE: x86_64 / ZERO-TRUST
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Ribbon -->
+            <div class="stats-ribbon">
+                <div class="container stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="99.99">0%</div>
+                        <div class="stat-label" data-i18n="stat_uptime">System SLA Availability</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="0">0</div>
+                        <div class="stat-label" data-i18n="stat_vuln">Zero-Day Vulnerabilities</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="250">0+</div>
+                        <div class="stat-label" data-i18n="stat_deployments">High-Load Deployments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="100">0%</div>
+                        <div class="stat-label" data-i18n="stat_code">C++ Standard Rigor</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programming Services Section -->
+        <section id="programming" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">// 01. SOFTWARE SYSTEMS</div>
+                    <h2 class="section-title" data-i18n="prog_title">Programming Engineering</h2>
+                    <p class="section-description" data-i18n="prog_desc">Custom engineered, low-latency, and high-performance software builds tailored to complex business requirements.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="service-card" data-service-id="programming">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_programming">Programming</h3>
+                        <p class="card-text" data-i18n="srv_programming_desc">Core algorithm engineering, C++ system architecture, and high-efficiency algorithmic routines.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card" data-service-id="full-app">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_full_app">Build Full App</h3>
+                        <p class="card-text" data-i18n="srv_full_app_desc">End-to-end multi-platform application design, from internal state management to backend clusters.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card" data-service-id="full-website">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_full_website">Build Full Website</h3>
+                        <p class="card-text" data-i18n="srv_full_website_desc">Ultra-fast web platforms engineered with custom glassmorphism interfaces and semantic HTML5.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card" data-service-id="mobile-game">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_mobile_game">Build a Mobile Game</h3>
+                        <p class="card-text" data-i18n="srv_mobile_game_desc">Custom 2D/3D physics loops, real-time rendering logic, and optimized touch interaction assets.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card" data-service-id="qr-code">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_qr_code">Build a QR Code</h3>
+                        <p class="card-text" data-i18n="srv_qr_code_desc">Dynamic, encrypted data vector systems for secure identity tracking and instant redirection loops.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cyber Security Section -->
+        <section id="cybersecurity" class="services-section bg-darker">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">// 02. DEFENSIVE & OFFENSIVE OPERATIONS</div>
+                    <h2 class="section-title" data-i18n="cyber_title">Cyber Security Operations</h2>
+                    <p class="section-description" data-i18n="cyber_desc">Rigorous penetration vectors, vulnerability testing, and military-grade perimeter armor.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="service-card cyber-card" data-service-id="wifi-testing">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_wifi_security">WiFi Security Testing</h3>
+                        <p class="card-text" data-i18n="srv_wifi_security_desc">WPA3 vector audit, rogue AP identification, and wireless packet-injection resilient modeling.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card cyber-card" data-service-id="vulnerability-assessment">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_vulnerability">Vulnerability Assessment</h3>
+                        <p class="card-text" data-i18n="srv_vulnerability_desc">Continuous infrastructure scanning, memory-leak detection, and automated exploit surface checks.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card cyber-card" data-service-id="website-protection">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_protection">Website Protection</h3>
+                        <p class="card-text" data-i18n="srv_protection_desc">Real-time Web Application Firewalling (WAF), rate-limiting, and SQLi / XSS hardening filters.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+
+                    <div class="service-card cyber-card" data-service-id="penetration-testing">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="srv_pentest">Penetration Testing</h3>
+                        <p class="card-text" data-i18n="srv_pentest_desc">Black-box and white-box offensive simulation targeting high-value digital asset vectors.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty Custom Service Slots -->
+        <section class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag">// 03. RESERVED MODULES</div>
+                    <h2 class="section-title">Custom Execution Slots</h2>
+                </div>
+                <div class="cards-grid">
+                    <div class="service-card placeholder-card" data-service-id="placeholder-1">
+                        <div class="card-icon slot-icon">!</div>
+                        <h3 class="card-title">Complete phone hacking</h3>
+                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                    <div class="service-card placeholder-card" data-service-id="placeholder-2">
+                        <div class="card-icon slot-icon">!</div>
+                        <h3 class="card-title">Stealing and deleting photos</h3>
+                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                    <div class="service-card placeholder-card" data-service-id="placeholder-3">
+                        <div class="card-icon slot-icon">!</div>
+                        <h3 class="card-title">Creating links to steal images</h3>
+                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                    <div class="service-card placeholder-card" data-service-id="placeholder-4">
+                        <div class="card-icon slot-icon">!</div>
+                        <h3 class="card-title">wana cry</h3>
+                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                    <div class="service-card placeholder-card" data-service-id="placeholder-5">
+                        <div class="card-icon slot-icon">!</div>
+                        <h3 class="card-title">A virus in the PUBG image</h3>
+                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
+                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="features-section bg-darker">
+            <div class="container">
+                <div class="section-header center">
+                    <div class="section-tag">// ARCHITECTURAL ADVANTAGES</div>
+                    <h2 class="section-title" data-i18n="why_title">Why Choose VITRA?</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-num">01</div>
+                        <h3 data-i18n="why_1_title">Memory-Safe Engineering</h3>
+                        <p data-i18n="why_1_desc">Every application is architected with non-negotiable memory integrity, low footprint runtime efficiency, and zero garbage-collection latency spikes.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-num">02</div>
+                        <h3 data-i18n="why_2_title">Zero-Trust Paradigms</h3>
+                        <p data-i18n="why_2_desc">We assume network compromise by default. Security controls are built into the source code, not patched on at the edge.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-num">03</div>
+                        <h3 data-i18n="why_3_title">Direct Systems Access</h3>
+                        <p data-i18n="why_3_desc">Work directly with senior systems architects. No communication layers, no delayed code cycles, no low-quality abstractions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container grid-2-col">
+                <div class="about-content">
+                    <div class="section-tag">// COMPANY PROFILE</div>
+                    <h2 class="section-title" data-i18n="about_title">Engineered for Extreme Technical Integrity</h2>
+                    <p class="about-p" data-i18n="about_p1">
+                        VITRA is an independent software and cyber-defense architectural firm founded on the principles of C++ precision engineering and mathematical code execution.
+                    </p>
+                    <p class="about-p" data-i18n="about_p2">
+                        We develop high-availability desktop environments, secure web services, and mobile systems built for high transactional volume. Our security operation team specializes in ethical vulnerability penetration and wireless signal audits.
+                    </p>
+                </div>
+                <div class="skills-block">
+                    <h3 class="skills-heading" data-i18n="skills_title">Technical Mastery Index</h3>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info"><span>C++20 / C++23 Low-Level Systems</span><span>98%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 98%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Cyber Penetration & Offensive Security</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Full-Stack Web Engineering</span><span>92%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Network Protocol Analysis</span><span>96%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 96%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Placeholder Anchor -->
+        <section id="contact" class="contact-anchor-section">
+            <div class="container text-center">
+                <div class="glass-card contact-card">
+                    <div class="section-tag" style="justify-content: center;">// DIRECT DISPATCH</div>
+                    <h2 class="section-title" data-i18n="contact_title">Initiate System Communication</h2>
+                    <p data-i18n="contact_desc">Select any service card above to launch direct connection telemetry with lead engineer Ebrahim Hossam.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Dialog for Service Details -->
+    <div class="modal-overlay" id="service-modal" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-icon-badge">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="#1F6FEB" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            
+            <h3 class="modal-title" id="modal-service-name">Service Direct Dispatch</h3>
+            
+            <div class="modal-body-content">
+                <p class="modal-notice-primary" data-i18n="modal_p1">This service cannot currently be ordered through the website.</p>
+                <p class="modal-notice-secondary" data-i18n="modal_p2">To request this service please contact:</p>
+                
+                <div class="contact-direct-box">
+                    <div class="contact-row">
+                        <span class="c-label">Phone:</span>
+                        <a href="tel:01040670952" class="c-val accent-link">01040670952</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="c-label">Email:</span>
+                        <a href="mailto:sinowolf1514@gmail.com" class="c-val accent-link">sinowolf1514@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="modal-dismiss-btn" data-i18n="modal_close">Acknowledge</button>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="footer-block">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="brand-logo">
+                    <svg viewBox="0 0 100 100" width="30" height="30" class="logo-svg">
+                        <rect width="100" height="100" rx="20" fill="#161B22"/>
+                        <path d="M25 30 L45 70 L65 30 L85 70" stroke="#1F6FEB" stroke-width="9" fill="none"/>
+                        <circle cx="85" cy="30" r="6" fill="#58A6FF"/>
+                    </svg>
+                    <span class="brand-text">VITRA</span>
+                </a>
+                <p class="footer-tagline" data-i18n="footer_tagline">Next-Generation Systems & Cybersecurity Architecture.</p>
+                <div class="footer-meta">
+                    <span class="dev-tag">By: Ebrahim Hossam</span>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                    <li><a href="#programming" data-i18n="nav_programming">Programming</a></li>
+                    <li><a href="#cybersecurity" data-i18n="nav_cybersecurity">Cyber Security</a></li>
+                    <li><a href="#about" data-i18n="nav_about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Core Standards</h4>
+                <ul>
+                    <li><span class="code-font">ISO/IEC 27001 Armor</span></li>
+                    <li><span class="code-font">C++23 Standard Compliant</span></li>
+                    <li><span class="code-font">Zero-Trust Network Mesh</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>Copyright &copy; <span id="copyright-year">2026</span> VITRA. All Rights Reserved.</p>
+            <span class="dev-tag-mobile">By: Ebrahim Hossam</span>
+        </div>
+    </footer>
+
+    <!-- Translations & Core JS scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
