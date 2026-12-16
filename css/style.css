@@ -1170,3 +1170,213 @@ select:focus-visible,
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   VITRA LAYER 3 - language flags, service illustrations, extortion modules
+   ========================================================================== */
+
+/* Language selector with flags */
+.lang-selector-wrapper {
+    position: relative;
+}
+
+.lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.lang-trigger:hover,
+.lang-trigger[aria-expanded="true"] {
+    border-color: rgba(88, 166, 255, 0.5);
+}
+
+.lang-chevron {
+    opacity: 0.7;
+    transition: transform var(--transition-fast);
+}
+
+.lang-trigger[aria-expanded="true"] .lang-chevron {
+    transform: rotate(180deg);
+}
+
+.lang-flag {
+    display: none;
+    width: 20px;
+    height: 14px;
+    flex: 0 0 auto;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+
+.lang-flag svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lang-flag--menu {
+    display: block;
+}
+
+.lang-selector-wrapper[data-active="en"] .lang-flag[data-lang="en"],
+.lang-selector-wrapper[data-active="es"] .lang-flag[data-lang="es"],
+.lang-selector-wrapper[data-active="ar"] .lang-flag[data-lang="ar"] {
+    display: block;
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 1200;
+    min-width: 168px;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+    display: none;
+}
+
+[dir="rtl"] .lang-menu {
+    right: auto;
+    left: 0;
+}
+
+.lang-menu.is-open {
+    display: block;
+}
+
+.lang-menu li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.lang-menu li:hover,
+.lang-menu li:focus-visible {
+    background: rgba(88, 166, 255, 0.14);
+    outline: none;
+}
+
+.lang-menu li[aria-selected="true"] {
+    color: var(--accent-glow);
+}
+
+/* Service cards with an illustration header */
+.service-card.has-media {
+    padding: 0;
+}
+
+.card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0A1018;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13, 17, 23, 0) 55%, rgba(13, 17, 23, 0.9) 100%);
+    pointer-events: none;
+}
+
+.service-card:hover .card-media .module-art {
+    transform: scale(1.045);
+}
+
+.card-icon--badge {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    background: rgba(13, 17, 23, 0.85);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(6px);
+}
+
+[dir="rtl"] .card-icon--badge {
+    left: auto;
+    right: 14px;
+}
+
+.service-card.has-media .card-title {
+    margin: 1.35rem 1.5rem 0.5rem;
+}
+
+.service-card.has-media .card-text {
+    margin: 0 1.5rem 1.5rem;
+}
+
+.service-card.has-media .card-link {
+    margin: 0 1.5rem 1.5rem;
+    align-self: flex-start;
+}
+
+[dir="rtl"] .service-card.has-media .card-link {
+    align-self: flex-end;
+}
+
+/* Two-up grid for the extortion modules */
+.modules-grid--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+    .modules-grid--pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .modules-grid--pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Grid children may shrink: the hero terminal card used to force the whole
+   hero wider than a phone screen and the text was clipped. */
+.hero-container > *,
+.grid-2-col > *,
+.stats-grid > *,
+.cards-grid > *,
+.modules-grid > * {
+    min-width: 0;
+}
+
+.terminal-body {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.hero-title,
+.hero-subtitle {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
