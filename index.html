@@ -21,6 +21,8 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#programming" data-i18n="skip_to_content">Skip to content</a>
+
     <!-- Custom Cursor Canvas (Desktop) -->
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-outline" id="cursor-outline"></div>
@@ -54,6 +56,7 @@
                 <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
                 <a href="#programming" class="nav-link" data-i18n="nav_programming">Programming</a>
                 <a href="#cybersecurity" class="nav-link" data-i18n="nav_cybersecurity">Cyber Security</a>
+                <a href="#modules" class="nav-link" data-i18n="nav_modules">Modules</a>
                 <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
                 <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
             </nav>
@@ -68,7 +71,7 @@
                     </select>
                 </div>
                 <span class="developer-credit">By: Ebrahim Hossam</span>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-menu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -135,19 +138,19 @@
             <div class="stats-ribbon">
                 <div class="container stats-grid">
                     <div class="stat-card">
-                        <div class="stat-number" data-target="99.99">0%</div>
+                        <div class="stat-number" data-target="99.99" data-suffix="%" data-decimals="2">0%</div>
                         <div class="stat-label" data-i18n="stat_uptime">System SLA Availability</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" data-target="0">0</div>
+                        <div class="stat-number" data-target="0" data-suffix="">0</div>
                         <div class="stat-label" data-i18n="stat_vuln">Zero-Day Vulnerabilities</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" data-target="250">0+</div>
+                        <div class="stat-number" data-target="250" data-suffix="+">0+</div>
                         <div class="stat-label" data-i18n="stat_deployments">High-Load Deployments</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-number" data-target="100">0%</div>
+                        <div class="stat-number" data-target="100" data-suffix="%">0%</div>
                         <div class="stat-label" data-i18n="stat_code">C++ Standard Rigor</div>
                     </div>
                 </div>
@@ -164,7 +167,7 @@
                 </div>
 
                 <div class="cards-grid">
-                    <div class="service-card" data-service-id="programming">
+                    <div class="service-card reveal" data-service-id="programming">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                         </div>
@@ -173,7 +176,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card" data-service-id="full-app">
+                    <div class="service-card reveal" data-service-id="full-app">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                         </div>
@@ -182,7 +185,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card" data-service-id="full-website">
+                    <div class="service-card reveal" data-service-id="full-website">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                         </div>
@@ -191,7 +194,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card" data-service-id="mobile-game">
+                    <div class="service-card reveal" data-service-id="mobile-game">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/><rect x="2" y="6" width="20" height="12" rx="2"/></svg>
                         </div>
@@ -200,7 +203,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card" data-service-id="qr-code">
+                    <div class="service-card reveal" data-service-id="qr-code">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/><rect x="18" y="14" width="3" height="3"/></svg>
                         </div>
@@ -222,7 +225,7 @@
                 </div>
 
                 <div class="cards-grid">
-                    <div class="service-card cyber-card" data-service-id="wifi-testing">
+                    <div class="service-card cyber-card reveal" data-service-id="wifi-testing">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                         </div>
@@ -231,7 +234,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card cyber-card" data-service-id="vulnerability-assessment">
+                    <div class="service-card cyber-card reveal" data-service-id="vulnerability-assessment">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         </div>
@@ -240,7 +243,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card cyber-card" data-service-id="website-protection">
+                    <div class="service-card cyber-card reveal" data-service-id="website-protection">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                         </div>
@@ -249,7 +252,7 @@
                         <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
                     </div>
 
-                    <div class="service-card cyber-card" data-service-id="penetration-testing">
+                    <div class="service-card cyber-card reveal" data-service-id="penetration-testing">
                         <div class="card-icon">
                             <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
                         </div>
@@ -261,44 +264,220 @@
             </div>
         </section>
 
-        <!-- Empty Custom Service Slots -->
-        <section class="services-section">
+        <!-- Extended Modules -->
+        <section id="modules" class="services-section modules-section">
             <div class="container">
                 <div class="section-header">
-                    <div class="section-tag">// 03. RESERVED MODULES</div>
-                    <h2 class="section-title">Custom Execution Slots</h2>
+                    <div class="section-tag" data-i18n="mod_tag">// 03. EXTENDED MODULES</div>
+                    <h2 class="section-title" data-i18n="mod_title">Focused Engagements</h2>
+                    <p class="section-description" data-i18n="mod_desc">Five standalone modules we run between the larger builds. Each one ends with a written report and an ordered list of fixes, not just a scan.</p>
                 </div>
-                <div class="cards-grid">
-                    <div class="service-card placeholder-card" data-service-id="placeholder-1">
-                        <div class="card-icon slot-icon">!</div>
-                        <h3 class="card-title">Complete phone hacking</h3>
-                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
-                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
-                    </div>
-                    <div class="service-card placeholder-card" data-service-id="placeholder-2">
-                        <div class="card-icon slot-icon">!</div>
-                        <h3 class="card-title">Stealing and deleting photos</h3>
-                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
-                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
-                    </div>
-                    <div class="service-card placeholder-card" data-service-id="placeholder-3">
-                        <div class="card-icon slot-icon">!</div>
-                        <h3 class="card-title">Creating links to steal images</h3>
-                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
-                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
-                    </div>
-                    <div class="service-card placeholder-card" data-service-id="placeholder-4">
-                        <div class="card-icon slot-icon">!</div>
-                        <h3 class="card-title">wana cry</h3>
-                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
-                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
-                    </div>
-                    <div class="service-card placeholder-card" data-service-id="placeholder-5">
-                        <div class="card-icon slot-icon">!</div>
-                        <h3 class="card-title">A virus in the PUBG image</h3>
-                        <p class="card-text">Reserved module slot for future system expansion or specific custom requests.</p>
-                        <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
-                    </div>
+
+                <div class="modules-grid">
+                    <article class="service-card module-card reveal" data-service-id="mobile-security">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A phone screen under review with a verified shield over it">
+                                <defs>
+                                    <linearGradient id="m1-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A1018"/><stop offset="1" stop-color="#141C28"/>
+                                    </linearGradient>
+                                    <radialGradient id="m1-glow" cx="50%" cy="28%" r="62%">
+                                        <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.42"/>
+                                        <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m1-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#30363D" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m1-bg)"/>
+                                <rect width="320" height="200" fill="url(#m1-grid)"/>
+                                <rect width="320" height="200" fill="url(#m1-glow)"/>
+                                <rect x="112" y="26" width="96" height="148" rx="18" fill="#0D1117" stroke="#3D444D" stroke-width="2"/>
+                                <rect x="121" y="40" width="78" height="120" rx="9" fill="#161B22" stroke="#21262D"/>
+                                <rect x="131" y="54" width="46" height="5" rx="2.5" fill="#1F6FEB" opacity="0.85"/>
+                                <rect x="131" y="66" width="58" height="5" rx="2.5" fill="#30363D"/>
+                                <rect x="131" y="78" width="34" height="5" rx="2.5" fill="#30363D"/>
+                                <rect x="131" y="146" width="58" height="5" rx="2.5" fill="#30363D"/>
+                                <path d="M160 90l23 9v19c0 15-11 23-23 29-12-6-23-14-23-29v-19z" fill="rgba(63,185,80,0.14)" stroke="#3FB950" stroke-width="2"/>
+                                <path d="M150 118l7 8 15-16" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="252" cy="52" r="3" fill="#58A6FF" opacity="0.8"/>
+                                <circle cx="66" cy="150" r="2.5" fill="#58A6FF" opacity="0.55"/>
+                                <circle cx="256" cy="152" r="2" fill="#3FB950" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-01</span>
+                            <h3 class="card-title" data-i18n="mod_1_title">Mobile App Security Review</h3>
+                            <p class="card-text" data-i18n="mod_1_desc">Static and dynamic review of an Android or iOS build: permissions, local storage, certificate pinning, and everything it sends off the device.</p>
+                            <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="data-recovery">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="Lost photos being recovered into an encrypted backup">
+                                <defs>
+                                    <linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A1018"/><stop offset="1" stop-color="#141C28"/>
+                                    </linearGradient>
+                                    <radialGradient id="m2-glow" cx="35%" cy="30%" r="65%">
+                                        <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.38"/>
+                                        <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m2-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#30363D" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m2-bg)"/>
+                                <rect width="320" height="200" fill="url(#m2-grid)"/>
+                                <rect width="320" height="200" fill="url(#m2-glow)"/>
+                                <g transform="rotate(-8 96 108)">
+                                    <rect x="44" y="72" width="104" height="74" rx="7" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+                                    <circle cx="66" cy="92" r="7" fill="#1F6FEB" opacity="0.7"/>
+                                    <path d="M52 134l26-26 20 20 14-13 20 19" fill="none" stroke="#58A6FF" stroke-width="2.5" stroke-linejoin="round"/>
+                                </g>
+                                <g transform="rotate(6 104 96)">
+                                    <rect x="52" y="58" width="104" height="74" rx="7" fill="#0D1117" stroke="#3D444D" stroke-width="2"/>
+                                    <circle cx="74" cy="78" r="7" fill="#3FB950" opacity="0.75"/>
+                                    <path d="M60 120l26-26 20 20 14-13 20 19" fill="none" stroke="#3FB950" stroke-width="2.5" stroke-linejoin="round"/>
+                                </g>
+                                <path d="M172 84a26 26 0 0 1 34-6" fill="none" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M170 104h32" fill="none" stroke="#1F6FEB" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M198 96l12 8-12 8z" fill="#1F6FEB"/>
+                                <rect x="232" y="86" width="46" height="40" rx="8" fill="#0D1117" stroke="#58A6FF" stroke-width="2"/>
+                                <path d="M244 86v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#58A6FF" stroke-width="2.5"/>
+                                <circle cx="255" cy="104" r="4" fill="#58A6FF"/>
+                                <rect x="253" y="106" width="4" height="9" rx="2" fill="#58A6FF"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-02</span>
+                            <h3 class="card-title" data-i18n="mod_2_title">Data Recovery &amp; Encrypted Backup</h3>
+                            <p class="card-text" data-i18n="mod_2_desc">Getting lost or damaged photos and documents back off a phone or drive, then setting up an encrypted backup that runs without you thinking about it.</p>
+                            <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="link-analysis">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A suspicious link traced to a warning marker">
+                                <defs>
+                                    <linearGradient id="m3-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A1018"/><stop offset="1" stop-color="#141C28"/>
+                                    </linearGradient>
+                                    <radialGradient id="m3-glow" cx="60%" cy="35%" r="62%">
+                                        <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.38"/>
+                                        <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m3-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#30363D" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m3-bg)"/>
+                                <rect width="320" height="200" fill="url(#m3-grid)"/>
+                                <rect width="320" height="200" fill="url(#m3-glow)"/>
+                                <rect x="40" y="46" width="186" height="116" rx="10" fill="#0D1117" stroke="#3D444D" stroke-width="2"/>
+                                <path d="M40 70h186" stroke="#30363D" stroke-width="2"/>
+                                <circle cx="54" cy="58" r="3.5" fill="#F85149" opacity="0.8"/>
+                                <circle cx="66" cy="58" r="3.5" fill="#D29922" opacity="0.8"/>
+                                <circle cx="78" cy="58" r="3.5" fill="#3FB950" opacity="0.8"/>
+                                <rect x="94" y="52" width="120" height="12" rx="6" fill="#161B22" stroke="#30363D"/>
+                                <path d="M102 58h44" stroke="#58A6FF" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+                                <path d="M152 58h22" stroke="#D29922" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+                                <path d="M180 54v8" stroke="#D29922" stroke-width="2.5" stroke-linecap="round"/>
+                                <rect x="56" y="84" width="66" height="7" rx="3.5" fill="#21262D"/>
+                                <rect x="56" y="100" width="104" height="7" rx="3.5" fill="#21262D"/>
+                                <rect x="56" y="116" width="84" height="7" rx="3.5" fill="#21262D"/>
+                                <rect x="56" y="132" width="52" height="7" rx="3.5" fill="#1F6FEB" opacity="0.7"/>
+                                <path d="M264 62l30 52h-60z" fill="rgba(210,153,34,0.16)" stroke="#D29922" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M264 80v15" stroke="#D29922" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="264" cy="103" r="2.8" fill="#D29922"/>
+                                <circle cx="38" cy="176" r="2.2" fill="#58A6FF" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-03</span>
+                            <h3 class="card-title" data-i18n="mod_3_title">Phishing &amp; Link Threat Analysis</h3>
+                            <p class="card-text" data-i18n="mod_3_desc">We take a suspicious link, message or attachment and tell you what it actually does, where it points and whether it is safe to open, with the evidence.</p>
+                            <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="ransomware-defense">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="A padlock holding against a flat heartbeat line">
+                                <defs>
+                                    <linearGradient id="m4-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A1018"/><stop offset="1" stop-color="#141C28"/>
+                                    </linearGradient>
+                                    <radialGradient id="m4-glow" cx="50%" cy="35%" r="60%">
+                                        <stop offset="0" stop-color="#3FB950" stop-opacity="0.22"/>
+                                        <stop offset="1" stop-color="#3FB950" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m4-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#30363D" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m4-bg)"/>
+                                <rect width="320" height="200" fill="url(#m4-grid)"/>
+                                <rect width="320" height="200" fill="url(#m4-glow)"/>
+                                <path d="M24 128h56l14-30 18 62 16-40 12 8h34" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M214 128h34l14-30 16 62 14-40 10 8h24" fill="none" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                                <rect x="140" y="94" width="56" height="48" rx="10" fill="#0D1117" stroke="#58A6FF" stroke-width="2.5"/>
+                                <path d="M152 94V82a16 16 0 0 1 32 0v12" fill="none" stroke="#58A6FF" stroke-width="2.5"/>
+                                <circle cx="168" cy="114" r="5" fill="#58A6FF"/>
+                                <rect x="165.5" y="116" width="5" height="12" rx="2.5" fill="#58A6FF"/>
+                                <path d="M150 152h36" stroke="#3FB950" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-04</span>
+                            <h3 class="card-title" data-i18n="mod_4_title">Ransomware Defense &amp; Incident Response</h3>
+                            <p class="card-text" data-i18n="mod_4_desc">Offline tested backups, least-privilege access and a written recovery runbook, plus an on-call response if a machine is already locked.</p>
+                            <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="service-card module-card reveal" data-service-id="integrity-audit">
+                        <div class="module-media">
+                            <svg class="module-art" viewBox="0 0 320 200" role="img" aria-label="Game files checked against their expected signatures">
+                                <defs>
+                                    <linearGradient id="m5-bg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0" stop-color="#0A1018"/><stop offset="1" stop-color="#141C28"/>
+                                    </linearGradient>
+                                    <radialGradient id="m5-glow" cx="42%" cy="32%" r="62%">
+                                        <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.36"/>
+                                        <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <pattern id="m5-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                                        <path d="M20 0H0v20" fill="none" stroke="#30363D" stroke-width="1" opacity="0.35"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="320" height="200" fill="url(#m5-bg)"/>
+                                <rect width="320" height="200" fill="url(#m5-grid)"/>
+                                <rect width="320" height="200" fill="url(#m5-glow)"/>
+                                <path d="M74 84h72a30 30 0 0 1 28 20l10 30a11 11 0 0 1-19 9l-14-17H79l-14 17a11 11 0 0 1-19-9l10-30a30 30 0 0 1 18-20z" fill="#0D1117" stroke="#3D444D" stroke-width="2.5"/>
+                                <path d="M88 102v16M80 110h16" stroke="#58A6FF" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="130" cy="108" r="4" fill="#3FB950"/>
+                                <circle cx="142" cy="118" r="4" fill="#58A6FF"/>
+                                <g font-family="Fira Code, monospace" font-size="13" fill="#8B949E">
+                                    <text x="196" y="86">1010</text>
+                                    <text x="196" y="106">0110</text>
+                                    <text x="196" y="126">1101</text>
+                                </g>
+                                <path d="M196 138h64" stroke="#30363D" stroke-width="2"/>
+                                <path d="M232 150l10 10 18-20" fill="none" stroke="#3FB950" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="278" cy="58" r="2.5" fill="#58A6FF" opacity="0.6"/>
+                                <circle cx="46" cy="150" r="2" fill="#58A6FF" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="module-body">
+                            <span class="module-tag">MOD-05</span>
+                            <h3 class="card-title" data-i18n="mod_5_title">Game &amp; App Integrity Audit</h3>
+                            <p class="card-text" data-i18n="mod_5_desc">Checking game files, mods and third-party builds for tampering and injected code before they touch your machine or your account.</p>
+                            <button class="card-link" data-i18n="view_service">Inspect Service &rarr;</button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -312,17 +491,17 @@
                 </div>
 
                 <div class="features-grid">
-                    <div class="feature-box">
+                    <div class="feature-box reveal">
                         <div class="feature-num">01</div>
                         <h3 data-i18n="why_1_title">Memory-Safe Engineering</h3>
                         <p data-i18n="why_1_desc">Every application is architected with non-negotiable memory integrity, low footprint runtime efficiency, and zero garbage-collection latency spikes.</p>
                     </div>
-                    <div class="feature-box">
+                    <div class="feature-box reveal">
                         <div class="feature-num">02</div>
                         <h3 data-i18n="why_2_title">Zero-Trust Paradigms</h3>
                         <p data-i18n="why_2_desc">We assume network compromise by default. Security controls are built into the source code, not patched on at the edge.</p>
                     </div>
-                    <div class="feature-box">
+                    <div class="feature-box reveal">
                         <div class="feature-num">03</div>
                         <h3 data-i18n="why_3_title">Direct Systems Access</h3>
                         <p data-i18n="why_3_desc">Work directly with senior systems architects. No communication layers, no delayed code cycles, no low-quality abstractions.</p>
@@ -380,7 +559,7 @@
     </main>
 
     <!-- Modal Dialog for Service Details -->
-    <div class="modal-overlay" id="service-modal" aria-hidden="true">
+    <div class="modal-overlay" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-service-name" aria-hidden="true">
         <div class="modal-card glass-card">
             <button class="modal-close" id="modal-close-btn" aria-label="Close Modal">&times;</button>
             <div class="modal-icon-badge">
@@ -433,6 +612,7 @@
                     <li><a href="#home" data-i18n="nav_home">Home</a></li>
                     <li><a href="#programming" data-i18n="nav_programming">Programming</a></li>
                     <li><a href="#cybersecurity" data-i18n="nav_cybersecurity">Cyber Security</a></li>
+                    <li><a href="#modules" data-i18n="nav_modules">Modules</a></li>
                     <li><a href="#about" data-i18n="nav_about">About</a></li>
                 </ul>
             </div>
