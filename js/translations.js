@@ -66,6 +66,14 @@ const translations = {
         mod_5_title: "Game & App Integrity Audit",
         mod_5_desc: "Checking game files, mods and third-party builds for tampering and injected code before they touch your machine or your account.",
 
+        ext_tag: "// 04. EXTORTION PROTECTION",
+        ext_title: "Extortion Protection",
+        ext_desc: "Two modules for the case where someone already has something of yours: your device, your account, your photos.",
+        ext_1_title: "Compromised Device Recovery",
+        ext_1_desc: "If someone has reached your phone, your account or your photos, we take the device back: find how they got in, remove their access, change every credential they touched, and leave you holding the evidence.",
+        ext_2_title: "Intruder Capture",
+        ext_2_desc: "Anti-theft set up on your own device: a photo is taken of whoever tries the wrong code, the device reports where it is, and you decide what happens next.",
+
         view_service: "Inspect Service \u2192",
 
         why_title: "Why Choose VITRA?",
@@ -151,6 +159,14 @@ const translations = {
         mod_5_title: "Auditoría de Integridad de Juegos y Apps",
         mod_5_desc: "Revisamos archivos de juego, mods y versiones de terceros en busca de manipulación y código inyectado antes de que toquen tu equipo o tu cuenta.",
 
+        ext_tag: "// 04. PROTECCIÓN CONTRA LA EXTORSIÓN",
+        ext_title: "Protección contra la Extorsión",
+        ext_desc: "Dos módulos para cuando alguien ya tiene algo tuyo: tu dispositivo, tu cuenta o tus fotos.",
+        ext_1_title: "Recuperación de Dispositivo Comprometido",
+        ext_1_desc: "Si alguien llegó a tu teléfono, tu cuenta o tus fotos, recuperamos el control: averiguamos cómo entró, cortamos su acceso, cambiamos cada credencial que tocó y las pruebas quedan en tus manos.",
+        ext_2_title: "Captura del Intruso",
+        ext_2_desc: "Antirrobo configurado en tu propio dispositivo: se toma una foto de quien prueba el código equivocado, el equipo informa dónde está y tú decides qué sigue.",
+
         view_service: "Inspeccionar Servicio \u2192",
 
         why_title: "¿Por qué elegir VITRA?",
@@ -235,6 +251,14 @@ const translations = {
         mod_4_desc: "نسخ احتياطية غير متصلة ومُختبرة، صلاحيات بأقل قدر ممكن، وخطة استعادة مكتوبة، مع استجابة عاجلة لو كان جهاز مقفولًا بالفعل.",
         mod_5_title: "فحص سلامة الألعاب والتطبيقات",
         mod_5_desc: "فحص ملفات الألعاب والتعديلات والنسخ الخارجية للتأكد من عدم العبث بها أو حقن كود فيها قبل تشغيلها على جهازك أو حسابك.",
+
+        ext_tag: "// 04. حماية من الابتزاز",
+        ext_title: "حماية من الابتزاز",
+        ext_desc: "وحدتان للحالة اللي حد بقى معاه حاجة تخصك فعلاً: جهازك، حسابك، أو صورك.",
+        ext_1_title: "استعادة السيطرة على جهازك المخترق",
+        ext_1_desc: "لو حد وصل لتليفونك أو حسابك أو صورك، بنرجّع لك السيطرة: نعرف دخل منين، نشيل وصوله، نغيّر كل كلمة سر لمسها، والأدلة تفضل في إيدك.",
+        ext_2_title: "التقاط صورة من يحاول فتح الجهاز",
+        ext_2_desc: "حماية من السرقة على جهازك أنت: صورة تتاخد للي بيحاول يفتحه بكود غلط، والجهاز يبلّغ عن مكانه، وقرار التصرف في إيدك.",
 
         view_service: "معاينة الخدمة \u2190",
 
