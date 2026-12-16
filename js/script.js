@@ -290,10 +290,37 @@
         /* translations.js declares its dictionary with const, which is a global
            lexical binding rather than a window property, so reach it directly. */
         var dict = (typeof translations !== 'undefined' && translations) ? translations : (window.translations || {});
-        var switcher = $('#lang-switcher');
+        var wrapper = $('#lang-selector');
+        var trigger = $('#lang-trigger');
+        var menu = $('#lang-menu');
+        var label = $('#lang-label');
         var stored = store('vitra_lang');
         var browserLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
         var initial = stored || (dict[browserLang] ? browserLang : 'en');
+        var names = { en: 'English', es: 'Espa\u00f1ol', ar: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629' };
+
+        function syncTrigger(lang) {
+            if (wrapper) wrapper.setAttribute('data-active', lang);
+            if (label) label.textContent = names[lang] || names.en;
+            if (menu) {
+                $$('[role="option"]', menu).forEach(function (item) {
+                    var isActive = item.getAttribute('data-lang') === lang;
+                    item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+            }
+        }
+
+        function closeMenu() {
+            if (!menu || !trigger) return;
+            menu.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function openMenu() {
+            if (!menu || !trigger) return;
+            menu.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+        }
 
         function applyLanguage(lang) {
             var pack = dict[lang] || dict.en || {};
@@ -314,13 +341,49 @@
             });
 
             if (pack.page_title) document.title = pack.page_title;
-            if (switcher && switcher.value !== lang) switcher.value = lang;
+            syncTrigger(lang);
             store('vitra_lang', lang);
         }
 
-        if (switcher) {
-            switcher.addEventListener('change', function (event) {
-                applyLanguage(event.target.value);
+        if (trigger && menu) {
+            trigger.addEventListener('click', function (event) {
+                event.stopPropagation();
+                if (menu.classList.contains('is-open')) closeMenu();
+                else openMenu();
+            });
+
+            trigger.addEventListener('keydown', function (event) {
+                if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openMenu();
+                    var first = $('[role="option"]', menu);
+                    if (first) first.focus();
+                }
+            });
+
+            $$('[role="option"]', menu).forEach(function (item) {
+                item.addEventListener('click', function () {
+                    applyLanguage(item.getAttribute('data-lang'));
+                    closeMenu();
+                    trigger.focus();
+                });
+                item.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        item.click();
+                    }
+                });
+            });
+
+            document.addEventListener('click', function (event) {
+                if (!wrapper.contains(event.target)) closeMenu();
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                if (!menu.classList.contains('is-open')) return;
+                closeMenu();
+                trigger.focus();
             });
         }
 
